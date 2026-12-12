@@ -6,18 +6,22 @@
   <meta name="description" content="Dessert product list with a shopping cart." />
   <title>Product list with cart</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="page-shell">
+
+  <div id="root"></div>
+
+  <script type="module" src="/src/main.jsx"></script>
+
+  <!-- <main class="page-shell">
     <section class="products-section" aria-labelledby="page-title">
-      <h1 id="page-title">Desserts</h1>
+      <h1 id="page-title">Desserts</h1> -->
 
       <!-- Static HTML structure only. Add React state and event handlers in your React version. -->
-      <div class="product-grid">
+      <!-- <div class="product-grid">
         <article class="product-card" data-product="waffle">
           <div class="product-image-wrap">
             <img class="product-image" src="./assets/images/image-waffle-desktop.jpg" alt="Waffle with berries" />
@@ -135,10 +139,10 @@
       <div class="empty-cart">
         <div class="empty-cart-illustration" aria-hidden="true">♧</div>
         <p>Your added items will appear here</p>
-      </div>
+      </div> -->
 
       <!-- React task: render cart rows here when items are added. -->
-      <div class="cart-content" hidden>
+      <!-- <div class="cart-content" hidden>
         <div class="cart-items"></div>
         <div class="cart-total-row">
           <span>Order Total</span>
@@ -148,10 +152,10 @@
         <button class="confirm-button" type="button">Confirm Order</button>
       </div>
     </aside>
-  </main>
+  </main> -->
 
   <!-- React task: show this dialog after the user confirms their order. -->
-  <section class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmation-title" hidden>
+  <!-- <section class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmation-title" hidden>
     <div class="confirmation-modal">
       <div class="confirmation-check" aria-hidden="true">✓</div>
       <h2 id="confirmation-title">Order Confirmed</h2>
@@ -163,6 +167,6 @@
       </div>
       <button class="new-order-button" type="button">Start New Order</button>
     </div>
-  </section>
+  </section> -->
 </body>
 </html>
