@@ -1,10 +1,12 @@
 
 
-function CartPanel({items=[]}){
+function CartPanel({items=[], removeItem}){
 
     let isEmpty = items.length === 0;
     let totalQuantity = items.reduce((count, item) => count + item.quantity, 0)
     let totalPrice = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+
+    
 
     return (
     <aside className="cart-panel" aria-labelledby="cart-title">
@@ -18,18 +20,19 @@ function CartPanel({items=[]}){
                         <div className="cart-items">
                             {items.map((item) => 
                             
-                            // let subTotal = item
-                            <div class="cart-item">
-                                <div class="cart-item-details">
-                                  <h4 class="cart-item-name">{item.name}</h4>
-                                  <div class="item-meta">
-                                    <span class="cart-item-quantity">{item.quantity}x</span>
-                                    <span class="cart-item-unit-price">@ ${item.price}</span>
-                                    <span class="cart-item-subtotal">${item.totalPrice}</span>
+                            <div className="cart-item">
+                                <div className="cart-item-details">
+                                  <h4 className="cart-item-name">{item.name}</h4>
+                                  <div className="item-meta">
+                                    <span className="cart-item-quantity">{item.quantity}x</span>
+                                    <span className="cart-item-unit-price">@  ${item.price}</span>
+                                    <span className="cart-item-subtotal">${item.quantity * item.price}</span>
                                   </div>
                                 </div>
 
-                                <button class="remove-item-button" aria-label="Remove Classic Tiramisu">
+                                <button className="remove-item-button"
+                                        aria-label={item.name}
+                                        onClick={() => removeItem(item)}>
                                   ✕
                                 </button>
                             </div>
