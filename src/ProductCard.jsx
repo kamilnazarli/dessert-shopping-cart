@@ -3,11 +3,14 @@ import '../styles.css';
 import CartPanel from './CartPanel';
 
 function ProductCard({image_src, alt, category,
-                      item, onAddTo,
+                      item, cartItems, onAddTo,
                       increaseQuantity, decreaseQuantity}){
 
-    const [isInCart, setIsInCart] = useState(false)
-    const [quantity, setQuantity] = useState(0)
+    // const [isInCart, setIsInCart] = useState(false)
+    // const [quantity, setQuantity] = useState(0)
+    const currentCartItem = cartItems.find(cartItem => cartItem.name == item.name)
+    const isInCart = !!currentCartItem
+    const quantity = currentCartItem ? currentCartItem.quantity : 0
 
     return (
         <article className="product-card" data-product={category}>
@@ -18,25 +21,27 @@ function ProductCard({image_src, alt, category,
                         <button type="button" className="qty-btn"
                                 aria-label="Decrease quantity"
                                 onClick={() => {decreaseQuantity({name: item.name, price: item.price})
-                                setQuantity((prev) => prev - 1)}}>
+                                }}>
 
                           <img src="./assets/images/icon-decrement-quantity.svg" alt="" aria-hidden="true" />
                         </button>
 
-                        <span className="qty-value">{item.quantity}</span>
+                        <span className="qty-value">{quantity}</span>
 
                         <button type="button" className="qty-btn"
                                 aria-label="Increase quantity"
-                                onClick={() => increaseQuantity({item})}>
+                                onClick={() => {increaseQuantity({name: item.name, price: item.price})
+                                }}>
+                          
                           <img src="./assets/images/icon-increment-quantity.svg" alt="" aria-hidden="true" />
                         </button>
                       </div>):
-            (<button className="add-to-cart-button" type="button" onClick={() => {
-              onAddTo({name: item.name, price: item.price});
-              setIsInCart(true);
-              }}>
-              <span className="cart-icon" aria-hidden="true">＋</span> Add to Cart
-            </button>)
+                      (<button className="add-to-cart-button" type="button" onClick={() => {
+                        onAddTo({name: item.name, price: item.price});
+                
+                        }}>
+                        <span className="cart-icon" aria-hidden="true">＋</span> Add to Cart
+                      </button>)
           }
 
           </div>
