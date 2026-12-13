@@ -1,13 +1,11 @@
 
 
-function CartPanel({items=[], removeItem}){
+function CartPanel({items=[], totalPrice, removeItem, confirmOrder}){
 
     let isEmpty = items.length === 0;
     let totalQuantity = items.reduce((count, item) => count + item.quantity, 0)
-    let totalPrice = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
 
     
-
     return (
     <aside className="cart-panel" aria-labelledby="cart-title">
         <h2 id="cart-title">Your Cart <span className="cart-count">({totalQuantity})</span></h2>
@@ -43,7 +41,10 @@ function CartPanel({items=[], removeItem}){
                             <strong className="cart-total">${totalPrice}</strong>
                         </div>
                         <p className="carbon-neutral"><span aria-hidden="true">♧</span> This is a <strong>carbon-neutral</strong> delivery</p>
-                        <button className="confirm-button" type="button">Confirm Order</button>
+                        <button className="confirm-button"
+                                type="button"
+                                // onClick={() => confirmOrder()}>Confirm Order</button>
+                                onClick={confirmOrder}>Confirm Order</button>
                     </div>)
         }
 

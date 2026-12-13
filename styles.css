@@ -335,6 +335,7 @@ button:focus-visible { outline: 3px solid #e7a18c; outline-offset: 3px; }
   background: transparent;
   cursor: pointer;
   transition: background-color 0.15s ease;
+  
 }
 
 .qty-btn:hover,
@@ -346,4 +347,53 @@ button:focus-visible { outline: 3px solid #e7a18c; outline-offset: 3px; }
 .qty-btn:hover img,
 .qty-btn:focus-visible img {
   filter: brightness(0) saturate(100%) invert(26%) sepia(85%) saturate(2224%) hue-rotate(357deg) brightness(91%) contrast(93%);
+}
+
+.modal-item-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid hsl(13, 31%, 94%);
+}
+
+.modal-item-thumbnail {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0; /* Prevents the image from squishing on narrow screens */
+}
+
+.modal-item-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.modal-item-title {
+  font-weight: 600;
+  color: hsl(14, 65%, 9%);
+  margin: 0;
+}
+
+.modal-item-meta {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.modal-item-qty {
+  color: hsl(14, 86%, 42%);
+  font-weight: 600;
+}
+
+.modal-item-price {
+  color: hsl(7, 20%, 60%);
+}
+
+.modal-item-total {
+  margin-left: auto; /* Pushes the total price to the right edge */
+  font-weight: 600;
+  color: hsl(14, 65%, 9%);
 }

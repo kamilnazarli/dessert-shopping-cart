@@ -1,17 +1,35 @@
 
 
-function ConfirmationModel(){
+function ConfirmationModel({totalPrice, startNewOrder, items}){
     return(
         <div className="confirmation-modal">
             <div className="confirmation-check" aria-hidden="true">✓</div>
             <h2 id="confirmation-title">Order Confirmed</h2>
             <p className="confirmation-subtitle">We hope you enjoy your food!</p>
-            <div className="confirmation-items"></div>
+            <div className="cart-items">
+                        {items.map((item) => 
+                        <div className="modal-item-row">
+                            <img className="modal-item-thumbnail" src={item.image.thumbnail} alt={item.alt} />
+                            
+                            <div className="modal-item-details">
+                              <h4 className="modal-item-title">{item.name}</h4>
+                              <div className="modal-item-meta">
+                                <span className="modal-item-qty">{item.quantity}x</span>
+                                <span className="modal-item-price">@  ${item.price}</span>
+                              </div>
+                            </div>
+                            <span className="modal-item-total">${item.price * item.quantity}</span>
+
+                            
+                        </div>
+                            )}
+            </div>
+
             <div className="confirmation-total-row">
               <span>Order Total</span>
-              <strong>$0.00</strong>
+              <strong>${totalPrice}</strong>
             </div>
-            <button className="new-order-button" type="button">Start New Order</button>
+            <button className="new-order-button" type="button" onClick={startNewOrder}>Start New Order</button>
         </div>
     )
 }
