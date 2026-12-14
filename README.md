@@ -1,4 +1,5 @@
 # Dessert Shopping Cart
+![Dessert Shopping Cart Preview](./design/desktop-preview.jpg)
 
 ## About the Project
 
