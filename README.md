@@ -27,21 +27,6 @@ The application allows users to browse a selection of desserts, add products to 
 - React.js
 - Vite
 
-## Project Structure
-
-```text
-dessert-shopping-cart/
-├── public/
-├── src/
-│   ├── components/
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── ...
-├── index.html
-├── package.json
-└── README.md
-```
-
 ## Installation and Setup
 
 1. Clone this repository:
