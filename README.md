@@ -33,7 +33,7 @@ The application allows users to browse a selection of desserts, add products to 
 1. Clone this repository:
 
    ```bash
-   git clone YOUR_REPOSITORY_URL
+   git clone https://github.com/kamilnazarli/dessert-shopping-cart
    ```
 
 2. Navigate to the project directory:
