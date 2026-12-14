@@ -1,6 +1,5 @@
-import { useState } from 'react';
+import cartIcon from '../assets/images/icon-add-to-cart.svg';
 import '../styles.css';
-import CartPanel from './CartPanel';
 
 function ProductCard({item, cartItems, onAddTo,
                       increaseQuantity, decreaseQuantity}){
@@ -39,7 +38,7 @@ function ProductCard({item, cartItems, onAddTo,
                         onAddTo(item);
                 
                         }}>
-                        <span className="cart-icon" aria-hidden="true">＋</span> Add to Cart
+                        <img className="cart-icon" src={cartIcon} alt="" aria-hidden="true" /> Add to Cart
                       </button>)
           }
 
@@ -47,7 +46,7 @@ function ProductCard({item, cartItems, onAddTo,
           <div className="product-info">
             <p className="product-category">{item.category}</p>
             <h2>{item.name}</h2>
-            <p className="product-price">${item.price}</p>
+            <p className="product-price">${item.price.toFixed(2)}</p>
           </div>
         </article>
     )

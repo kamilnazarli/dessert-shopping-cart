@@ -15,10 +15,10 @@ function ConfirmationModel({totalPrice, startNewOrder, items}){
                               <h4 className="modal-item-title">{item.name}</h4>
                               <div className="modal-item-meta">
                                 <span className="modal-item-qty">{item.quantity}x</span>
-                                <span className="modal-item-price">@  ${item.price}</span>
+                                <span className="modal-item-price">@  ${item.price.toFixed(2)}</span>
                               </div>
                             </div>
-                            <span className="modal-item-total">${item.price * item.quantity}</span>
+                            <span className="modal-item-total">${(item.price * item.quantity).toFixed(2)}</span>
 
                             
                         </div>
@@ -27,7 +27,7 @@ function ConfirmationModel({totalPrice, startNewOrder, items}){
 
             <div className="confirmation-total-row">
               <span>Order Total</span>
-              <strong>${totalPrice}</strong>
+              <strong>${totalPrice.toFixed(2)}</strong>
             </div>
             <button className="new-order-button" type="button" onClick={startNewOrder}>Start New Order</button>
         </div>
