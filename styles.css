@@ -252,17 +252,7 @@ button:focus-visible { outline: 3px solid #e7a18c; outline-offset: 3px; }
   border-radius: 12px;
   background: #fff;
 }
-.confirmation-check {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 24px;
-  border-radius: 50%;
-  background: #e1f4ec;
-  color: var(--green);
-  font-size: 28px;
-}
+.confirmation-check { display: block; width: 48px; height: 48px; margin-bottom: 24px; }
 .confirmation-modal h2 { margin: 0 0 8px; font-size: 40px; line-height: 1.1; }
 .confirmation-subtitle { margin: 0 0 32px; color: var(--rose-500); }
 .confirmation-items {

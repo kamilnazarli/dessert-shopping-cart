@@ -1,12 +1,13 @@
 
+import orderConfirmedIcon from '../assets/images/icon-order-confirmed.svg';
 
 function ConfirmationModel({totalPrice, startNewOrder, items}){
     return(
         <div className="confirmation-modal">
-            <div className="confirmation-check" aria-hidden="true">✓</div>
+            <img className="confirmation-check" src={orderConfirmedIcon} alt="" aria-hidden="true" />
             <h2 id="confirmation-title">Order Confirmed</h2>
             <p className="confirmation-subtitle">We hope you enjoy your food!</p>
-            <div className="cart-items">
+            <div className="cart-items confirmation-items">
                         {items.map((item) => 
                         <div className="modal-item-row">
                             <img className="modal-item-thumbnail" src={item.image.thumbnail} alt={item.alt} />
