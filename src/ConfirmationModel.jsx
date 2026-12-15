@@ -9,7 +9,7 @@ function ConfirmationModel({totalPrice, startNewOrder, items}){
             <p className="confirmation-subtitle">We hope you enjoy your food!</p>
             <div className="cart-items confirmation-items">
                         {items.map((item) => 
-                        <div className="modal-item-row">
+                        <div className="modal-item-row" key={item.id}>
                             <img className="modal-item-thumbnail" src={item.image.thumbnail} alt={item.alt} />
                             
                             <div className="modal-item-details">

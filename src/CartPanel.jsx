@@ -20,7 +20,7 @@ function CartPanel({items=[], totalPrice, removeItem, confirmOrder}){
                         <div className="cart-items">
                             {items.map((item) => 
                             
-                            <div className="cart-item">
+                            <div className="cart-item" key={item.id}>
                                 <div className="cart-item-details">
                                   <h4 className="cart-item-name">{item.name}</h4>
                                   <div className="item-meta">

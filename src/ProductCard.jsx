@@ -6,7 +6,7 @@ function ProductCard({item, cartItems, onAddTo,
 
 
     
-    const currentCartItem = cartItems.find(cartItem => cartItem.name == item.name)
+    const currentCartItem = cartItems.find(cartItem => cartItem.id === item.id)
     const isInCart = !!currentCartItem
     const quantity = currentCartItem ? currentCartItem.quantity : 0
 
